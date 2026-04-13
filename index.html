@@ -1,0 +1,435 @@
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #0a0118;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Lato', sans-serif;
+  }
+
+  canvas#bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .scene {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 580px;
+    padding: 1.5rem;
+  }
+
+  .card {
+    background: rgba(10, 1, 30, 0.72);
+    border-radius: 28px;
+    padding: 3rem 2.8rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glow-ring {
+    position: absolute;
+    top: -3px; left: -3px; right: -3px; bottom: -3px;
+    border-radius: 30px;
+    background: conic-gradient(
+      from 0deg,
+      #ffd700, #fff8dc, #e8b4ff, #9b59b6, #5bc8ff, #ffd700
+    );
+    background-size: 200%;
+    animation: rotateBorder 6s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .inner-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: rgba(10, 1, 30, 0.75);
+    z-index: 0;
+  }
+
+  .content { position: relative; z-index: 2; }
+
+  .corona {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 0.3rem;
+    animation: coronaPulse 2.5s ease-in-out infinite;
+    display: block;
+  }
+
+  @keyframes coronaPulse {
+    0%, 100% { transform: scale(1) rotate(-5deg); }
+    50% { transform: scale(1.12) rotate(5deg); }
+  }
+
+  .para {
+    text-align: center;
+    color: rgba(255,255,255,0.45);
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+  }
+
+  .titulo-grande {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.9rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-align: center;
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(255,215,0,0.4);
+    animation: goldShimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes goldShimmer {
+    0%, 100% { text-shadow: 0 0 20px rgba(255,215,0,0.3); }
+    50% { text-shadow: 0 0 50px rgba(255,215,0,0.7), 0 0 80px rgba(255,180,0,0.3); }
+  }
+
+  .nombre-bryan {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    font-style: italic;
+    color: white;
+    text-align: center;
+    margin: 0.3rem 0 1.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px rgba(255,255,255,0.25);
+  }
+
+  .separador {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 1.4rem 0;
+  }
+  .sep-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,215,0,0.4), transparent);
+  }
+  .sep-icon { font-size: 1rem; }
+
+  .versiculo-box {
+    position: relative;
+    padding: 1.6rem 1.8rem;
+    margin: 1.2rem 0;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,215,0,0.18);
+    overflow: hidden;
+  }
+
+  .versiculo-box::before {
+    content: '\201C';
+    position: absolute;
+    top: -10px; left: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: rgba(255,215,0,0.12);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .versiculo-texto {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.85;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .versiculo-ref {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffd700;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+  }
+
+  .mensaje-personal {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.9;
+    text-align: center;
+    margin: 0.5rem 0;
+  }
+
+  .highlight {
+    color: #ffd700;
+    font-weight: 400;
+  }
+
+  .flores-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 1.2rem 0 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  .flor {
+    animation: flotar var(--d) ease-in-out infinite alternate;
+  }
+
+  @keyframes flotar {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-7px) scale(1.08); }
+  }
+
+  .firma-box {
+    margin-top: 1.8rem;
+    text-align: center;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .firma-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+  }
+
+  .firma-nombre {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .btn-celebrar {
+    display: block;
+    margin: 1.5rem auto 0;
+    padding: 0.75rem 2.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255,215,0,0.5);
+    background: rgba(255,215,0,0.08);
+    color: #ffd700;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-celebrar:hover {
+    background: rgba(255,215,0,0.2);
+    box-shadow: 0 0 20px rgba(255,215,0,0.3);
+  }
+
+  .particula {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    border-radius: 50%;
+    animation: caer linear forwards;
+  }
+
+  @keyframes caer {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(900deg) scale(0.3); opacity: 0; }
+  }
+</style>
+
+<canvas id="bg"></canvas>
+
+<div class="scene">
+  <div style="position:relative;">
+    <div class="glow-ring"></div>
+    <div class="card">
+      <div class="inner-glow"></div>
+      <div class="content">
+
+        <span class="corona">👑</span>
+
+        <div class="para">Hoy el cielo celebra</div>
+
+        <div class="titulo-grande">¡Feliz Cumpleaños!</div>
+        <div class="nombre-bryan">Bryan</div>
+
+        <div class="separador">
+          <div class="sep-line"></div>
+          <span class="sep-icon">✦</span>
+          <div class="sep-line"></div>
+        </div>
+
+        <div class="versiculo-box">
+          <div class="versiculo-texto">
+            "El Señor te bendiga y te guarde;<br>
+            el Señor haga resplandecer su rostro<br>
+            sobre ti, y tenga de ti misericordia;<br>
+            el Señor alce sobre ti su rostro,<br>
+            y ponga en ti paz."
+          </div>
+          <div class="versiculo-ref">— Números 6:24–26 —</div>
+        </div>
+
+        <div class="separador">
+          <div class="sep-line"></div>
+          <span class="sep-icon">✦</span>
+          <div class="sep-line"></div>
+        </div>
+
+        <div class="mensaje-personal">
+          Bryan, que este año que comienza hoy<br>
+          esté lleno de la <span class="highlight">luz de Dios</span> sobre cada paso,<br>
+          de su <span class="highlight">paz que sobrepasa todo entendimiento</span><br>
+          y de cada sueño que Él ha puesto en tu corazón. 🙏<br><br>
+          Eres una bendición para nuestra iglesia<br>
+          y para todos los que te conocemos.
+        </div>
+
+        <div class="flores-row">
+          <span class="flor" style="--d:2.1s;">🌟</span>
+          <span class="flor" style="--d:1.7s;animation-delay:.3s;">✨</span>
+          <span class="flor" style="--d:2.4s;animation-delay:.6s;">🎂</span>
+          <span class="flor" style="--d:1.9s;animation-delay:.2s;">✨</span>
+          <span class="flor" style="--d:2.2s;animation-delay:.5s;">🌟</span>
+        </div>
+
+        <button class="btn-celebrar" onclick="celebrar()">✦ Celebrar con luz ✦</button>
+
+        <div class="firma-box">
+          <div class="firma-label">Con amor y fe</div>
+          <div class="firma-nombre">Tu hermano de la iglesia ✝️</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 180; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.5 + 0.3,
+      a: Math.random(),
+      da: (Math.random() * 0.005 + 0.002) * (Math.random() > 0.5 ? 1 : -1),
+      color: Math.random() > 0.85 ? '#ffd700' : Math.random() > 0.7 ? '#c8b4ff' : '#ffffff'
+    });
+  }
+}
+initStars();
+
+let orbs = [
+  { x: 0.15, y: 0.2, r: 180, color: 'rgba(100,30,180,0.18)', dx: 0.0003, dy: 0.0002 },
+  { x: 0.8, y: 0.75, r: 220, color: 'rgba(30,80,180,0.14)', dx: -0.0002, dy: 0.0003 },
+  { x: 0.5, y: 0.5, r: 150, color: 'rgba(180,130,30,0.1)', dx: 0.0001, dy: -0.0002 }
+];
+
+function drawBg() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#080010';
+  ctx.fillRect(0, 0, W, H);
+
+  orbs.forEach(o => {
+    o.x += o.dx; o.y += o.dy;
+    if (o.x < 0 || o.x > 1) o.dx *= -1;
+    if (o.y < 0 || o.y > 1) o.dy *= -1;
+    const grd = ctx.createRadialGradient(o.x*W, o.y*H, 0, o.x*W, o.y*H, o.r);
+    grd.addColorStop(0, o.color);
+    grd.addColorStop(1, 'transparent');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, W, H);
+  });
+
+  stars.forEach(s => {
+    s.a += s.da;
+    if (s.a <= 0 || s.a >= 1) s.da *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.globalAlpha = s.a;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+}
+
+function loop() {
+  drawBg();
+  requestAnimationFrame(loop);
+}
+loop();
+
+function celebrar() {
+  const colors = ['#ffd700','#fff8dc','#e8b4ff','#9b59b6','#5bc8ff','#ff88cc','#ffffff','#ffaa00'];
+  const shapes = ['circle', 'rect', 'star'];
+  for (let i = 0; i < 90; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'particula';
+      const size = Math.random() * 12 + 5;
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        top: -20px;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${color};
+        border-radius: ${shape === 'circle' ? '50%' : shape === 'rect' ? '2px' : '0'};
+        animation-duration: ${Math.random() * 2.5 + 2}s;
+        animation-delay: ${Math.random() * 0.8}s;
+        box-shadow: 0 0 ${size}px ${color};
+      `;
+      if (shape === 'star') {
+        el.style.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+      }
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+    }, i * 25);
+  }
+}
+
+setTimeout(() => celebrar(), 600);
+</script>
